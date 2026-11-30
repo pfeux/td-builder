@@ -23,20 +23,6 @@ jobs:
         run: git clone https://github.com/tdlib/td.git ${{ github.workspace }}/td
         shell: pwsh
 
-      - name: Patch TDLib .NET property type qualification
-        shell: pwsh
-        run: |
-          Set-Location "${{ github.workspace }}/td"
-          $patch = "${{ github.workspace }}/patches/tdlib-dotnet-property-types.patch"
-          git apply --check $patch
-          if ($LASTEXITCODE -ne 0) {
-            throw "TDLib .NET generator has changed; review the property type qualification patch."
-          }
-          git apply $patch
-          if ($LASTEXITCODE -ne 0) {
-            throw "Failed to patch the TDLib .NET generator."
-          }
-
       - name: Bootstrap vcpkg inside td/
         run: |
           Set-Location ${{ github.workspace }}/td
